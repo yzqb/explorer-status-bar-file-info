@@ -21,6 +21,10 @@
 
 Displays key details about the selected file in the Windows File Explorer status bar, right alongside the native file size:
 
+![Before and after comparison in File Explorer status bar](https://raw.githubusercontent.com/yzqb/explorer-status-bar-file-info/main/assets/preview.png)
+
+![Adaptive narrow-window hiding demo](https://raw.githubusercontent.com/yzqb/explorer-status-bar-file-info/main/assets/demo.gif)
+
 - **Images**: File type · Date modified · Dimensions
 - **Videos**: File type · Date modified · Duration · Dimensions · Frame rate · Bitrate
 - **Audio**: File type · Date modified · Duration · Bitrate
