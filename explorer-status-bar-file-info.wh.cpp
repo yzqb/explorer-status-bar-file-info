@@ -3,7 +3,7 @@
 // @name              Explorer Status Bar File Info
 // @name:zh-CN        资源管理器状态栏显示文件信息
 // @description       Displays file type, modified date, dimensions, duration, FPS, and bitrate in the File Explorer status bar with native dividers.
-// @description:zh-CN 在资源管理器状态栏以原生分隔线显示选中文件的类型、修改日期、分辨率、时长、帧率和比特率。
+// @description:zh-CN 在资源管理器状态栏以原生分隔线显示选中文件的类型、修改日期、分辨率、时长、帧速率和比特率。
 // @version           1.0.0
 // @author            yzqb
 // @github            https://github.com/yzqb
@@ -29,9 +29,9 @@ Displays key details about the selected file in the Windows File Explorer status
 Unavailable fields are automatically omitted.
 
 ## Features
-- **Native appearance**: Draws Windows' own status bar dividers (`ShellStatusBarSeparator`) and formats all values through the Windows Property System so dates, units, language, and timezone match Explorer natively.
+- **Native appearance**: Draws Windows' own status bar dividers and formats all values through the Windows Property System so dates, units, language, and timezone match Explorer natively.
 - **Adaptive narrow-window layout**: Automatically hides fields from right to left as the window gets narrower instead of hiding the entire selection block at once (x64).
-- **Fast and up to date**: Uses an O(1) LRU cache for instant browsing and automatically refreshes when a file's size or modification time changes.
+- **Fast and up to date**: Caches results for instant browsing and automatically refreshes when a file's size or modification time changes.
 - **Zero-config and safe**: Works out of the box on local and removable drives (including local symlinks and downloaded cloud files), while skipping network shares and cloud-only placeholders to prevent freezes or unwanted downloads.
 
 ## Requirements
@@ -39,7 +39,7 @@ Unavailable fields are automatically omitted.
 - Windhawk v1.4 or later
 
 ## Credits
-Based on [explorer-status-metadata](https://github.com/VitalSkib/explorer-status-metadata) by VitalS (MIT License).
+Based on [Explorer Status Bar Metadata](https://windhawk.net/mods/explorer-status-metadata) by VitalS (MIT License).
 
 ---
 
@@ -55,9 +55,9 @@ Based on [explorer-status-metadata](https://github.com/VitalSkib/explorer-status
 无法获取的字段会自动跳过。
 
 ## 特性
-- **原生风格**：绘制系统原生状态栏分隔线（`ShellStatusBarSeparator`），全部字段通过系统属性系统格式化，自动跟随系统语言、日期格式和时区。
+- **原生风格**：绘制系统原生状态栏分隔线，全部字段通过 Windows 属性系统格式化，自动跟随系统语言、日期格式和时区。
 - **适配窗口宽度**：窗口变窄时从右向左逐段隐藏放不下的信息，避免整条内容一次性消失（x64）。
-- **流畅且实时更新**：内置 O(1) LRU 缓存保证切换流畅，文件大小或修改时间变化时自动刷新。
+- **流畅且实时更新**：缓存结果以保证切换流畅，文件大小或修改时间变化时自动刷新。
 - **零配置、安全不卡顿**：开箱即用，支持本地磁盘、可移动设备、本地符号链接及已下载的云盘文件，自动跳过网络共享盘与云端未下载占位文件。
 
 ## 运行要求
@@ -65,7 +65,7 @@ Based on [explorer-status-metadata](https://github.com/VitalSkib/explorer-status
 - Windhawk v1.4 及以上版本
 
 ## 致谢
-基于 VitalS 的 [explorer-status-metadata](https://github.com/VitalSkib/explorer-status-metadata)（MIT License）。
+基于 VitalS 的 [Explorer Status Bar Metadata](https://windhawk.net/mods/explorer-status-metadata)（MIT License）。
 */
 // ==/WindhawkModReadme==
 
