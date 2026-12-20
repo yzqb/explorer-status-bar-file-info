@@ -128,7 +128,7 @@ typedef HRESULT (WINAPI *GetThemeTextExtent_t)(
 static GetThemeTextExtent_t g_origGetThemeTextExtent = nullptr;
 
 #if defined(_M_AMD64) || defined(__x86_64__)
-#define WH_ENABLE_DUI_X64_HOOK 1
+#define ENABLE_DUI_X64_HOOK 1
 // DirectUI (dui70.dll) layout hooks — x86-64 MSVC ABI only:
 // non-static member returning tagSIZE passes hidden SIZE* out-param in RDX.
 typedef SIZE* (__fastcall *DUI_UpdateDesiredSize_t)(
@@ -1180,7 +1180,7 @@ HRESULT WINAPI Hook_PSF(REFPROPERTYKEY key, REFPROPVARIANT propvar,
 static thread_local bool g_inDividerDraw = false;
 static thread_local int  g_layoutAvailW  = 0;
 
-#ifdef WH_ENABLE_DUI_X64_HOOK
+#ifdef ENABLE_DUI_X64_HOOK
 // Per-UI-thread 16-slot ring of known PropertyField* parents of our
 // MetadataLabel elements (DirectUI elements live strictly on one UI thread,
 // so this avoids any cross-thread lock while supporting multiple tabs/windows).
@@ -1594,7 +1594,7 @@ HRESULT WINAPI Hook_DrawThemeTextEx(
     return hr;
 }
 
-#ifdef WH_ENABLE_DUI_X64_HOOK
+#ifdef ENABLE_DUI_X64_HOOK
 SIZE* __fastcall Hook_DuiUpdateDesiredSize(
     void* pElem, SIZE* outSize, int cxConstraint, int cyConstraint, void* psrf)
 {
@@ -1700,7 +1700,7 @@ BOOL Wh_ModInit()
             Wh_SetFunctionHook(pfnDTT, (void*)Hook_DrawThemeTextEx, (void**)&g_origDrawThemeTextEx);
     }
 
-#ifdef WH_ENABLE_DUI_X64_HOOK
+#ifdef ENABLE_DUI_X64_HOOK
     if (HMODULE hDui = LoadModuleTracked(L"dui70.dll")) {
         g_pfnDuiGetContentString   = (DUI_GetContentString_t)GetProcAddress(hDui, "?GetContentString@Element@DirectUI@@QEAAPEBGPEAPEAVValue@2@@Z");
         g_pfnDuiValueRelease       = (DUI_ValueRelease_t)GetProcAddress(hDui, "?Release@Value@DirectUI@@QEAAXXZ");
