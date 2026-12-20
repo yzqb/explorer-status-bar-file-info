@@ -4,6 +4,8 @@ A [Windhawk](https://windhawk.net/) mod for Windows File Explorer that displays 
 
 ![Before and after comparison in File Explorer status bar](assets/preview.png)
 
+![Adaptive narrow-window hiding demo](assets/demo.gif)
+
 ## What It Shows
 
 When a single file is selected, the status bar displays details based on file type:
