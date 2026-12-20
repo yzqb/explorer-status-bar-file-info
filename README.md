@@ -2,6 +2,8 @@
 
 A [Windhawk](https://windhawk.net/) mod for Windows File Explorer that displays key details about the selected file in the status bar, right alongside the native file size.
 
+![Before and after comparison in File Explorer status bar](assets/preview.png)
+
 ## What It Shows
 
 When a single file is selected, the status bar displays details based on file type:
