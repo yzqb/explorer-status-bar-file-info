@@ -725,6 +725,7 @@ static bool IsSafeExplorerWindowClass(HWND h)
 // thread. WPARAM carries a monotonic sequence ID (never a stack pointer), so
 // late delivery after a 50ms timeout is completely harmless.
 static UINT                  g_msgQuerySelection = 0;
+static HMODULE               g_hSelfMod          = nullptr;
 static CRITICAL_SECTION      g_querySerializeCs;
 static CRITICAL_SECTION      g_queryResultCs;
 static std::atomic<DWORD>    g_pendingQuerySeq{0};
@@ -786,11 +787,13 @@ static std::wstring QueryPathFromExplorerWindow(HWND h)
     }
     g_pendingQuerySeq.store(seq, std::memory_order_release);
 
-    HHOOK hHook = SetWindowsHookExW(WH_CALLWNDPROC, SelectionQueryHookProc, nullptr, tid);
+    HHOOK hHook = g_hSelfMod
+        ? SetWindowsHookExW(WH_CALLWNDPROC, SelectionQueryHookProc, g_hSelfMod, tid)
+        : nullptr;
     if (hHook) {
         DWORD_PTR dummy = 0;
         SendMessageTimeoutW(h, g_msgQuerySelection, (WPARAM)seq, 0,
-                            SMTO_ABORTIFHUNG | SMTO_NORMAL, 50, &dummy);
+                            SMTO_ABORTIFHUNG | SMTO_NORMAL, 150, &dummy);
         UnhookWindowsHookEx(hHook);
     }
 
@@ -1657,6 +1660,11 @@ BOOL Wh_ModInit()
     InitializeCriticalSection(&g_querySerializeCs);
     InitializeCriticalSection(&g_queryResultCs);
     g_msgQuerySelection = RegisterWindowMessageW(L"WhExplorerStatusBarFileInfo_QuerySel");
+    GetModuleHandleExW(
+        GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+        GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+        reinterpret_cast<LPCWSTR>(&SelectionQueryHookProc),
+        &g_hSelfMod);
 
     if (!Wh_SetFunctionHook(pfnPSF, (void*)Hook_PSF, (void**)&g_origPSF)) {
         Wh_Log(L"Wh_ModInit: FAILED — could not hook PSFormatForDisplayAlloc");
