@@ -28,12 +28,12 @@ Unavailable fields are automatically omitted.
 ## Requirements
 
 - Windows 10 or Windows 11 (x64 recommended for adaptive narrow-window hiding)
-- [Windhawk](https://windhawk.net/) v1.4 or later
+- [Windhawk](https://windhawk.net/) v1.5 or later
 
 ## License & Credits
 
 MIT © 2026 [yzqb](https://github.com/yzqb)  
-Based on [Explorer Status Bar Metadata](https://windhawk.net/mods/explorer-status-metadata) by VitalS (MIT License).
+Based on [Explorer Status Bar Metadata](https://windhawk.net/mods/explorer-status-metadata) by VitalS (MIT License). Compared to the original mod, this version renders Windows' native status bar dividers in both light and dark modes instead of plain-text `│` characters, progressively hides rightmost fields when the Explorer window narrows (x64), formats duration/frame rate/bitrate natively through the Windows Property System, invalidates cached entries when files change, and uses a zero-configuration design.
 
 ---
 
@@ -63,9 +63,9 @@ Based on [Explorer Status Bar Metadata](https://windhawk.net/mods/explorer-statu
 ## 运行要求
 
 - Windows 10 或 Windows 11（窄窗口逐段隐藏需 x64 系统）
-- [Windhawk](https://windhawk.net/) v1.4 及以上版本
+- [Windhawk](https://windhawk.net/) v1.5 及以上版本
 
 ## 开源协议与致谢
 
 MIT © 2026 [yzqb](https://github.com/yzqb)  
-基于 VitalS 的 [Explorer Status Bar Metadata](https://windhawk.net/mods/explorer-status-metadata)（MIT License）。
+基于 VitalS 的 [Explorer Status Bar Metadata](https://windhawk.net/mods/explorer-status-metadata)（MIT License）。相比原模组，本版本在浅色与深色模式下均采用系统原生状态栏分隔线替代纯文本 `│`，支持窗口变窄时从右向左逐段隐藏字段（x64），全部字段通过 Windows 属性系统原生格式化，文件修改后自动失效刷新缓存，并采用零配置设计。
